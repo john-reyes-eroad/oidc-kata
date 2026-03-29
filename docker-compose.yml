@@ -1,0 +1,18 @@
+services:
+
+  keycloak:
+    image: quay.io/keycloak/keycloak
+    # --import-realm tells Keycloak to scan /opt/keycloak/data/import/
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
+      KC_HTTP_ENABLED: "true"
+      # Explicitly use the in-memory/file-based dev database
+      KC_DB: dev-file
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount your local realm file to the auto-import folder
+      - ./my-realm.json:/opt/keycloak/data/import/my-realm.json:ro
